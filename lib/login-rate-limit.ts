@@ -25,7 +25,7 @@ function sha(value: string) {
 }
 
 function accountKey(username: string) {
-  return "adi:auth:account:" + sha(username.trim().toLowerCase());
+  return "agri:auth:account:" + sha(username.trim().toLowerCase());
 }
 
 function networkKey(request: Request) {
@@ -34,7 +34,7 @@ function networkKey(request: Request) {
   const vercel = process.env.VERCEL === "1";
   const value = vercel ? request.headers.get("x-vercel-forwarded-for") : null;
   const source = value && value.length < 128 ? value.split(",")[0].trim() : "shared-network";
-  return "adi:auth:network:" + sha(source);
+  return "agri:auth:network:" + sha(source);
 }
 
 async function checkBucket(key: string, max: number): Promise<RateResult> {
