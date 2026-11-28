@@ -4,7 +4,7 @@ import { randomBytes } from "node:crypto";
 import { DEFAULT_THRESHOLDS, type Thresholds } from "./logic-tree";
 import { hasRedisStorage, redisCommand } from "./redis-command";
 
-const KEY = "adi:monitoring:thresholds:v1";
+const KEY = "agri:legacy:monitoring:thresholds:v1";
 const PATH = join(process.cwd(), ".local-data", "thresholds.json");
 
 export function validateThresholds(value: unknown): value is Thresholds {
