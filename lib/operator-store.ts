@@ -7,7 +7,7 @@ import { hasRedisStorage, redisCommand } from "./redis-command";
 export const USERNAME_PATTERN = /^[a-z][a-z0-9._-]{2,31}$/;
 export const MAX_OPERATORS = 100;
 const scrypt = promisify(scryptCallback);
-const REDIS_USERS_KEY = "adi:auth:operators:v1";
+const REDIS_USERS_KEY = "agri:auth:operators:v1";
 const LOCAL_PATH = join(process.cwd(), ".local-data", "operator-users.json");
 
 export type OperatorRecord = {
