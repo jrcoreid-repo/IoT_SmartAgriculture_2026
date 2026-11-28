@@ -11,7 +11,7 @@ export async function POST(request: Request) {
   const response = NextResponse.json({ ok: true }, {
     headers: { "Cache-Control": "private, no-store, max-age=0" }
   });
-  response.cookies.set("jr_admin", "", {
+  response.cookies.set("agri_session", "", {
     httpOnly: true,
     sameSite: "strict",
     secure: process.env.NODE_ENV === "production",
