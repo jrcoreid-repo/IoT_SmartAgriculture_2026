@@ -85,7 +85,7 @@ export async function POST(request: Request) {
       return error("Pelindung login sedang tidak tersedia. Coba lagi nanti.", 503);
     }
     const response = NextResponse.json({ ok: true, role, redirectTo: role === "admin" ? "/admin" : "/dashboard" }, { headers: NO_STORE });
-    response.cookies.set("jr_admin", token, {
+    response.cookies.set("agri_session", token, {
       httpOnly: true,
       sameSite: "strict",
       secure: process.env.NODE_ENV === "production",
