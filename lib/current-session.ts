@@ -7,7 +7,7 @@ import { getOperator, normalizeUsername } from "@/lib/operator-store";
 // independently of middleware and of the hidden/visible tabs in the UI.
 export async function currentSession(): Promise<SessionIdentity | null> {
   const jar = await cookies();
-  const session = await readSessionToken(jar.get("jr_admin")?.value);
+  const session = await readSessionToken(jar.get("agri_session")?.value);
   if (!session) return null;
   if (session.role === "admin") {
     const admin = process.env.ADMIN_USERNAME;
