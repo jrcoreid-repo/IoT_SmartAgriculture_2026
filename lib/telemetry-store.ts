@@ -12,9 +12,9 @@ export const LOG_INTERVAL_MS = 10_000;
 export const RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
 export const MAX_ARCHIVE_ROWS = Math.ceil(RETENTION_MS / LOG_INTERVAL_MS);
 const RETENTION_SECONDS = RETENTION_MS / 1000;
-const LIVE_HISTORY = "adi:telemetry:history";
-const ARCHIVE = "adi:telemetry:archive:v1";
-const LAST_ARCHIVED = "adi:telemetry:last-archived-ms:v1";
+const LIVE_HISTORY = "agri:legacy:telemetry:history";
+const ARCHIVE = "agri:legacy:telemetry:archive:v1";
+const LAST_ARCHIVED = "agri:legacy:telemetry:last-archived-ms:v1";
 const LIVE_LIMIT = 120;
 const PAGE_SIZE = 1000;
 
