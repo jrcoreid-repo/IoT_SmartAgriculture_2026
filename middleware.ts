@@ -13,13 +13,13 @@ function redirect(request: NextRequest, pathname: string) {
   // arbitrary user-provided Host or X-Forwarded-Host values.
   const host = request.headers.get("host")?.toLowerCase();
   const forwardedHost = request.headers.get("x-forwarded-host")?.toLowerCase();
-  const publicHost = host === "adi-incinerator.live" || forwardedHost === "adi-incinerator.live";
-  const url = new URL(pathname, publicHost ? "https://adi-incinerator.live" : request.nextUrl.origin);
+  const publicHost = host === "prmbanguntapan.online" || forwardedHost === "prmbanguntapan.online";
+  const url = new URL(pathname, publicHost ? "https://prmbanguntapan.online" : request.nextUrl.origin);
   return preventCache(NextResponse.redirect(url));
 }
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
-  const session = await readSessionToken(request.cookies.get("jr_admin")?.value);
+  const session = await readSessionToken(request.cookies.get("agri_session")?.value);
   const isAdmin = !!session && session.role === "admin" && session.sv === 0 &&
     session.sub === process.env.ADMIN_USERNAME;
   const isOperator = !!session && session.role === "operator" && session.sv >= 1;
