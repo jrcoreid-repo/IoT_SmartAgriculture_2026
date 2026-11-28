@@ -7,8 +7,8 @@ const TTL = 12 * 60 * 60 * 1000;
 export type SessionRole = "admin" | "operator";
 export type SessionIdentity = {
   v: 2;
-  iss: "adi-smart-incinerator";
-  aud: "adi-dashboard";
+  iss: "prm-smart-agriculture";
+  aud: "agri-dashboard";
   sub: string;
   role: SessionRole;
   sv: number;
@@ -36,8 +36,8 @@ export async function createSessionToken(subject: string, role: SessionRole = "a
   const now = Date.now();
   const claim: SessionIdentity = {
     v: 2,
-    iss: "adi-smart-incinerator",
-    aud: "adi-dashboard",
+    iss: "prm-smart-agriculture",
+    aud: "agri-dashboard",
     sub: subject,
     role,
     sv: sessionVersion,
@@ -60,7 +60,7 @@ export async function readSessionToken(token: string | undefined): Promise<Sessi
     if (!valid) return null;
     const claim = JSON.parse(decoder.decode(fromBase64Url(pieces[0]))) as Partial<SessionIdentity>;
     const now = Date.now();
-    if (claim.v !== 2 || claim.iss !== "adi-smart-incinerator" || claim.aud !== "adi-dashboard" ||
+    if (claim.v !== 2 || claim.iss !== "prm-smart-agriculture" || claim.aud !== "agri-dashboard" ||
       (claim.role !== "admin" && claim.role !== "operator") ||
       typeof claim.sub !== "string" || claim.sub.length < 1 || claim.sub.length > 128 ||
       typeof claim.jti !== "string" || claim.jti.length < 16 ||
